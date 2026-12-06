@@ -1,6 +1,6 @@
 Submission Header: Problem 1 - High-Precision Bond Pricing Engine
 Candidate Name: Yashswani Soni
-Institution & Roll Identifier: VIT Bhopal | 23BCE10500
+Institution & Registration No.: VIT Bhopal | 23BCE10500
 GitHub Repository Link: https://github.com/yashswani/yubi-challenge-1
 Target Commit Hash: 04102e22970501632d5f60538f81c52c20ae11f5
 
@@ -26,7 +26,7 @@ Tests verify determinism across `PYTHONHASHSEED`, CWD, and workers; finiteness; 
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-Windows 11 (`18` logical / `14` physical cores, Python `3.12.16`, NumPy `2.5.5`, `spawn`, GC disabled, 2,000-resample 95% CIs, max `CV=6.21%`). Full `W1` (`N=20,000`, `pq=0.2`, cold): `reference_w1` (`n=300`) `22.4` bonds/s (`13.3662s`), `fast_w1` `1,236.8` (`16.1711s`, `55.10x`), `fast_w2` `2,172.9` (`1.76x`), `fast_w4` `4,917.0` (`3.98x`), `fast_w8` `7,028.5` (`5.68x`, `313.15x` vs ref). Warm `20,000` replay yields `1,176.4` bonds/s (`hits=0`, LRU thrashing past `4096`). `W2` (`500x200` warm grid) reaches `33,174` evals/s (`3.0144s`). `W3` warm `p50`/`p99`: `2.647ms`/`1199.372ms` ref vs `0.198ms`/`10.070ms` fast; `yield` stays fast (`p99<=62.6ms` ref, `<=1.1ms` fast) while `clean_price` drives the tail (`p99 183.2-4016.2ms` ref vs `7.9-27.6ms` fast). Cross-session variance reached `~25%` (`42k` vs `33k` evals/s). `W4` `60.25s` soak ran `152,000` evals, `0` errors, `+389.7 KiB` heap delta, passed worker crash check; crossval audited `1,000` records (`0` violations). Full benchmarks were measured before the first-period convention fix, which adds one day-count call per record. Default `--demo` completes in `~5.2s` (`<=25s`, `20s` smoke cap), `--benchmark` in `30.2s` (`<=90s`). Dockerfile build steps replayed cleanly in a temp context.
+Windows 11 (`18` logical / `14` physical cores, Python `3.12.16`, NumPy `2.5.5`, `spawn`, GC disabled, 2,000-resample 95% CIs, max `CV=6.21%`). Full `W1` (`N=20,000`, `pq=0.2`, cold): `reference_w1` (`n=300`) `22.4` bonds/s (`13.3662s`), `fast_w1` `1,236.8` (`16.1711s`, `55.10x`), `fast_w2` `2,172.9` (`1.76x`), `fast_w4` `4,917.0` (`3.98x`), `fast_w8` `7,028.5` (`5.68x`, `313.15x` vs ref). Warm `20,000` replay yields `1,176.4` bonds/s (`hits=0`, LRU thrashing past `4096`). `W2` (`500x200` warm grid) reaches `33,174` evals/s (`3.0144s`). `W3` warm `p50`/`p99`: `2.647ms`/`1199.372ms` ref vs `0.198ms`/`10.070ms` fast; `yield` stays fast (`p99<=62.6ms` ref, `<=1.1ms` fast) while `clean_price` drives the tail (`p99 183.2-4016.2ms` ref vs `7.9-27.6ms` fast). Cross-session variance reached `~25%` (`42k` vs `33k` evals/s). `W4` `60.25s` soak ran `152,000` evals, `0` errors, `+389.7 KiB` heap delta, passed worker crash check; crossval audited `1,000` records (`0` violations). Full benchmarks were measured before the first-period convention fix, which adds one day-count call per record. Default `--demo` completes in `~5.2s` (`<=25s`, `20s` smoke cap), `--benchmark` in `30.2s` (`<=90s`). GitHub Actions built and ran the Docker image on Ubuntu (demo exit 0, output SHA-256 identical to Windows).
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
