@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.12"
+
+      - name: Sync environment
+        run: uv sync --frozen
+
+      - name: Lint with ruff
+        run: uv run ruff check src tests scripts
+
+      - name: Run test suite
+        run: uv run pytest
+
+      - name: Build Docker image
+        run: docker build -t yubi-bond .
+
+      - name: Run Docker container sample run
+        run: docker run --rm yubi-bond
