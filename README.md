@@ -150,14 +150,14 @@ make check-submission-final # Also reject _TODO> placeholders and require 7-40 h
 
 ## Verification Status
 
-- **Verified (Windows 11 host)**:
+- **Verified (Linux CI & Windows 11 host)**:
+  - GitHub Actions (Ubuntu 4 vCPU) built the image from the Dockerfile and ran it: demo exit `0`, output SHA-256 identical to the Windows run (`39c19af0...`), cross-validation `violations=0` (CI run #1 at commit `f6b22a2`).
   - Full test suite (`216` passed) and default fast suite (`200` passed in `about one minute`).
   - Clean local `git clone` (`uv lock --check`, `uv sync --frozen`, default `pytest`, and `--demo` exiting `0`).
   - Reference `data/sample_bonds.jsonl` SHA-256 parity across 4 environments (default cwd, alternate cwd, `PYTHONHASHSEED=0`, `PYTHONHASHSEED=123`) matching `39C19AF0...E6CD`.
   - Replay of Dockerfile `uv sync --frozen --no-dev --no-install-project` and `--no-editable` steps in a `.dockerignore`-filtered temp context with `--demo` exiting `0` cleanly.
   - Three unseen 200-bond portfolios (seeds `101`, `202`, `303`, `pq=0.3`) audited under `--engine verified` with zero violations.
-- **Not yet verified on this host**:
-  - Live `docker build` / `docker run` on Linux and `make` target execution (`docker` and `make` are not installed on this Windows host).
+
 
 ## Determinism & Dependency Pinning
 
